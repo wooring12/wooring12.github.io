@@ -2,7 +2,7 @@
 title: "[4편] Gitea에 .io 블로그 저장소 연결하고 Hugo로 Velog 스타일 기술 블로그 구축하기"
 date: 2026-11-30T15:15:00+09:00
 weight: 4
-chapter: "4 / 4편"
+chapter: "4 / 5편"
 description: "Gitea API로 oyr/oyr.io 저장소를 만들고, Hugo Extended로 Velog 감성의 테마·시리즈·목차·인터랙티브 개념 각주를 구현한 뒤 git push 자동 빌드까지 완성합니다."
 tags: ["Hugo", "Gitea", "Velog", "SSG", "Markdown", "Blog"]
 series: ["Lima + Rocky Linux 9.8 로컬 개발환경 & 셀프호스팅 구축기"]

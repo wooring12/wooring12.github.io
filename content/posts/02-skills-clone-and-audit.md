@@ -2,7 +2,7 @@
 title: "[2편] Rocky Linux 9.8에 스킬 레포 내려받고 37개 스킬 단독 개발 충분성 검증하기"
 date: 2026-11-30T14:45:00+09:00
 weight: 2
-chapter: "2 / 4편"
+chapter: "2 / 5편"
 description: "dnf로 Git을 설치해 LeeYudok/skills를 클론하고, Rocky 9.8 기본 환경에서 발생한 테스트 실패를 '환경 미구성 vs RHEL 9 호환성 vs P0 코드 결함' 3층위로 해부합니다."
 tags: ["Git", "Skills", "RockyLinux", "Python", "SQLite", "Audit"]
 series: ["Lima + Rocky Linux 9.8 로컬 개발환경 & 셀프호스팅 구축기"]

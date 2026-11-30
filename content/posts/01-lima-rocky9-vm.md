@@ -2,7 +2,7 @@
 title: "[1편] macOS에 Lima VM 설치하고 Rocky Linux 9.8 (aarch64) 개발환경 띄우기"
 date: 2026-11-30T14:20:00+09:00
 weight: 1
-chapter: "1 / 4편"
+chapter: "1 / 5편"
 description: "Apple Silicon macOS에서 Homebrew와 Lima(vz 하이퍼바이저)로 Rocky Linux 9.8 가상머신을 띄우고, 호스트 마운트와 포트 포워딩 구조까지 한 번에 이해합니다."
 tags: ["Lima", "RockyLinux", "macOS", "VM", "aarch64"]
 series: ["Lima + Rocky Linux 9.8 로컬 개발환경 & 셀프호스팅 구축기"]

@@ -2,7 +2,7 @@
 title: "[3편] Gitea·Forgejo와 MCP 서버(gitea-mcp·forgejo-mcp) 공식 바이너리 설치 및 systemd 운영"
 date: 2026-11-30T15:10:00+09:00
 weight: 3
-chapter: "3 / 4편"
+chapter: "3 / 5편"
 description: "Rocky Linux 9.8 (aarch64, SELinux Enforcing)에 Gitea·Forgejo와 각각의 공식 MCP 서버 4종을 SHA-256 검증 후 설치하고 포트 충돌 없이 systemd로 동시 운영합니다."
 tags: ["Gitea", "Forgejo", "MCP", "systemd", "SELinux", "RockyLinux"]
 series: ["Lima + Rocky Linux 9.8 로컬 개발환경 & 셀프호스팅 구축기"]
