@@ -60,7 +60,7 @@ hugo version
 ### 디렉터리 구조
 
 ```text
-~/oyr.io/
+~/workspace/oyr.io/
 ├── hugo.toml                 # 사이트 설정 (TOML)
 ├── content/posts/            # 마크다운 튜토리얼 1~4편
 ├── layouts/
@@ -130,12 +130,12 @@ hasCJKLanguage = true
 | 서비스 / 도구 | 접속 주소 / 경로 | 역할 |
 |---|---|---|
 | **Rocky Linux 9.8 VM** | `limactl shell rocky9` | 12 CPU · 32GiB RAM · 200GiB `aarch64` 리눅스 개발 서버 |
-| **Skills 저장소 & 감사 보고서** | `~/skills/SKILL_AUDIT_REPORT.md` | 37개 스킬 단독 충분성 감사 및 고도화 백로그 |
+| **Skills 저장소 & 감사 보고서** | `~/workspace/skills/SKILL_AUDIT_REPORT.md` | 37개 스킬 단독 충분성 감사 및 고도화 백로그 |
 | **Gitea + `gitea-mcp`** | `http://localhost:3000` (SSH `2222`) | `.io` 블로그 원본 저장소(`oyr/oyr.io`) 및 AI MCP 연동 |
 | **Forgejo + `forgejo-mcp`** | `http://localhost:3001` (SSH `2223`) | 커뮤니티 오픈소스 Git 포지 및 AI MCP 연동 |
 | **Velog 스타일 Hugo 블로그** | `http://localhost:1313` | `git push`로 자동 갱신되는 기술 문서·튜토리얼 블로그 |
 
-이제 `~/oyr.io/content/posts/`에 새 마크다운 파일을 쓰고 `git push`만 하면 Gitea 이력 관리와 블로그 게시가 한 번에 끝납니다.
+이제 `~/workspace/oyr.io/content/posts/`에 새 마크다운 파일을 쓰고 `git push`만 하면 Gitea 이력 관리와 블로그 게시가 한 번에 끝납니다.
 
 [^io-blog]: **.io 블로그 (Pages 패턴)**: 개발자들이 GitHub Pages(`username.github.io`)처럼 Git 저장소에 마크다운 글을 푸시하면 정적 웹사이트로 자동 발행되는 개인 기술 블로그 운영 관례를 가리킵니다.
 [^hugo]: **Hugo**: Go 언어로 작성된 오픈소스 정적 사이트 생성기입니다. 수백 개의 마크다운 글을 수십 밀리초 만에 HTML로 변환할 만큼 빠르고, 단일 바이너리로 설치가 간단합니다.

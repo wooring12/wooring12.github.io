@@ -19,8 +19,8 @@ Rocky Linux 9 계열의 기본 패키지 관리자인 `dnf`[^dnf]로 `git`[^git]
 ```bash
 limactl shell rocky9 -- bash -lc '
   sudo dnf install -y git
-  git clone https://github.com/LeeYudok/skills.git "$HOME/skills"
-  git --no-pager -C "$HOME/skills" log -1 --oneline
+  git clone https://github.com/LeeYudok/skills.git "$HOME/workspace/skills"
+  git --no-pager -C "$HOME/workspace/skills" log -1 --oneline
 '
 ```
 
@@ -41,7 +41,7 @@ limactl shell rocky9 -- bash -lc '
 먼저 저장소의 매니페스트 검사와 각 스킬별 Python `unittest`[^unittest]를 돌려 보았습니다.
 
 ```bash
-cd ~/skills
+cd ~/workspace/skills
 python3 -m unittest tests/test_skills_manifest.py
 bash scripts/check-agents-yaml.sh
 
@@ -96,7 +96,7 @@ done
 
 ## 3. 감사 결과 요약과 보고서 저장
 
-37개 스킬의 단독 개발 충분성 판정 결과는 다음과 같이 집계되었고, 모든 파일:라인 근거와 Wave 1~4 고도화 로드맵을 `/home/oyr.guest/skills/SKILL_AUDIT_REPORT.md`(총 16개 테이블)에 기록했습니다.
+37개 스킬의 단독 개발 충분성 판정 결과는 다음과 같이 집계되었고, 모든 파일:라인 근거와 Wave 1~4 고도화 로드맵을 `/home/oyr.guest/workspace/skills/SKILL_AUDIT_REPORT.md`(총 16개 테이블)에 기록했습니다.
 
 | 판정 | 개수 | 대표 특징 |
 |---|---:|---|
