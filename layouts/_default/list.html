@@ -1,0 +1,27 @@
+{{ define "main" }}
+<div class="v-container">
+  <header class="v-list-header">
+    <div class="v-list-kicker">{{ if eq .Data.Singular "series" }}시리즈{{ else if eq .Data.Singular "tag" }}# 태그{{ else }}목록{{ end }}</div>
+    <h1>{{ .Title }}</h1>
+    <p>총 {{ len .Pages }}개의 포스트</p>
+  </header>
+  <section class="v-feed">
+    {{ range .Pages.ByWeight }}
+    <article class="v-card">
+      <h2 class="v-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <p class="v-card-desc">{{ with .Params.description }}{{ . }}{{ else }}{{ .Summary | plainify }}{{ end }}</p>
+      <div class="v-card-tags">
+        {{ range .Params.tags }}
+        <a class="v-tag-pill" href="/tags/{{ . | urlize }}/">{{ . }}</a>
+        {{ end }}
+      </div>
+      <div class="v-card-meta">
+        <span>{{ .Date.Format "2006년 1월 2일" }}</span>
+        <span class="dot">·</span>
+        <span>약 {{ .ReadingTime }}분 읽기</span>
+      </div>
+    </article>
+    {{ end }}
+  </section>
+</div>
+{{ end }}

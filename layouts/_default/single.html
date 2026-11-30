@@ -1,0 +1,125 @@
+{{ define "main" }}
+<div class="v-article-shell">
+  <aside class="v-left-rail" aria-label="빠른 도구">
+    <div class="v-rail-box">
+      <button type="button" class="v-rail-btn" id="jump-footnotes" title="용어 각주 모음으로 이동">
+        <span>각주</span>
+      </button>
+      <div class="v-rail-count" id="fn-count">0</div>
+      <button type="button" class="v-rail-btn" id="copy-url-btn" title="현재 글 링크 복사">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </button>
+      <button type="button" class="v-rail-btn" id="scroll-top-btn" title="맨 위로">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 15-6-6-6 6"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <article class="v-article">
+    <header class="v-article-header">
+      <h1 class="v-article-title">{{ .Title }}</h1>
+      <div class="v-article-meta">
+        <span class="v-meta-author">{{ .Site.Params.author }}</span>
+        <span class="dot">·</span>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006년 1월 2일" }}</time>
+        <span class="dot">·</span>
+        <span>약 {{ .ReadingTime }}분 읽기</span>
+        <a class="v-edit-link" href="{{ .Site.Params.giteaRepo }}/src/branch/main/content/{{ .File.Path }}" target="_blank" rel="noopener">Gitea 원본 ↗</a>
+      </div>
+      <div class="v-card-tags">
+        {{ range .Params.tags }}
+        <a class="v-tag-pill" href="/tags/{{ . | urlize }}/">{{ . }}</a>
+        {{ end }}
+      </div>
+      <div class="v-footnote-hint">
+        본문의 민트색 위첨자 번호(예: <span class="v-fn-demo">1</span>)에 마우스를 올리거나 클릭하면 해당 기술 용어의 개념 각주를 바로 확인할 수 있습니다.
+      </div>
+    </header>
+
+    {{ with .Params.series }}
+    {{ $seriesName := index . 0 }}
+    {{ $seriesPages := (where $.Site.RegularPages "Params.series" "intersect" (slice $seriesName)).ByWeight }}
+    {{ $curIdx := 0 }}
+    {{ range $i, $p := $seriesPages }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $curIdx = $i }}{{ end }}{{ end }}
+    <section class="v-series-box">
+      <div class="v-series-ribbon" aria-hidden="true"></div>
+      <h2 class="v-series-title">
+        <a href="/series/{{ $seriesName | urlize }}/">{{ $seriesName }}</a>
+      </h2>
+      <ol class="v-series-list" id="series-list">
+        {{ range $i, $p := $seriesPages }}
+        <li class="{{ if eq $p.RelPermalink $.RelPermalink }}current{{ end }}">
+          <a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+        </li>
+        {{ end }}
+      </ol>
+      <div class="v-series-footer">
+        <button type="button" class="v-series-toggle" id="series-toggle">목록 숨기기</button>
+        <div class="v-series-pager">
+          <span>{{ add $curIdx 1 }}/{{ len $seriesPages }}</span>
+          {{ if gt $curIdx 0 }}
+          {{ $prevS := index $seriesPages (sub $curIdx 1) }}
+          <a class="v-circle-btn" href="{{ $prevS.RelPermalink }}" title="이전 편: {{ $prevS.Title }}">‹</a>
+          {{ else }}
+          <span class="v-circle-btn disabled">‹</span>
+          {{ end }}
+          {{ if lt (add $curIdx 1) (len $seriesPages) }}
+          {{ $nextS := index $seriesPages (add $curIdx 1) }}
+          <a class="v-circle-btn" href="{{ $nextS.RelPermalink }}" title="다음 편: {{ $nextS.Title }}">›</a>
+          {{ else }}
+          <span class="v-circle-btn disabled">›</span>
+          {{ end }}
+        </div>
+      </div>
+    </section>
+    {{ end }}
+
+    <div class="v-prose" id="article-content">
+      {{ .Content }}
+    </div>
+
+    <section class="v-author-card">
+      <div class="v-avatar sm" aria-hidden="true">{{ substr .Site.Params.author 0 1 | upper }}</div>
+      <div>
+        <div class="v-author-name">{{ .Site.Params.author }}</div>
+        <div class="v-author-bio">{{ .Site.Params.bio }}</div>
+      </div>
+    </section>
+
+    {{ $allPosts := (where .Site.RegularPages "Section" "posts").ByWeight }}
+    {{ $idx := -1 }}
+    {{ range $i, $p := $allPosts }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $idx = $i }}{{ end }}{{ end }}
+    <nav class="v-post-nav" aria-label="이전/다음 글">
+      {{ if gt $idx 0 }}
+      {{ $prev := index $allPosts (sub $idx 1) }}
+      <a class="v-nav-card prev" href="{{ $prev.RelPermalink }}">
+        <span class="v-nav-arrow">←</span>
+        <span class="v-nav-meta">
+          <small>이전 포스트</small>
+          <strong>{{ $prev.Title }}</strong>
+        </span>
+      </a>
+      {{ else }}
+      <div></div>
+      {{ end }}
+      {{ if and (ge $idx 0) (lt (add $idx 1) (len $allPosts)) }}
+      {{ $next := index $allPosts (add $idx 1) }}
+      <a class="v-nav-card next" href="{{ $next.RelPermalink }}">
+        <span class="v-nav-meta">
+          <small>다음 포스트</small>
+          <strong>{{ $next.Title }}</strong>
+        </span>
+        <span class="v-nav-arrow">→</span>
+      </a>
+      {{ end }}
+    </nav>
+  </article>
+
+  <aside class="v-toc-rail" aria-label="목차">
+    <div class="v-toc-sticky">
+      <div class="v-toc-label">목차</div>
+      {{ .TableOfContents }}
+    </div>
+  </aside>
+</div>
+{{ end }}

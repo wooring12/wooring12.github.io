@@ -1,0 +1,63 @@
+{{ define "main" }}
+{{ $posts := where .Site.RegularPages "Section" "posts" }}
+<div class="v-container">
+  <section class="v-profile">
+    <div class="v-avatar" aria-hidden="true">{{ substr .Site.Params.author 0 1 | upper }}</div>
+    <div class="v-profile-info">
+      <h1>{{ .Site.Params.author }}</h1>
+      <p>{{ .Site.Params.bio }}</p>
+      <div class="v-profile-links">
+        <a href="{{ .Site.Params.giteaRepo }}" target="_blank" rel="noopener">Gitea 저장소 (oyr/oyr.io)</a>
+        <a href="{{ .Site.Params.giteaUrl }}" target="_blank" rel="noopener">Gitea :3000</a>
+        <a href="{{ .Site.Params.forgejoUrl }}" target="_blank" rel="noopener">Forgejo :3001</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="v-tabs">
+    <a href="/" class="v-tab active">글 <span class="v-tab-count">{{ len $posts }}</span></a>
+    <a href="/series/" class="v-tab">시리즈 <span class="v-tab-count">{{ len .Site.Taxonomies.series }}</span></a>
+    <a href="/tags/" class="v-tab">태그 <span class="v-tab-count">{{ len .Site.Taxonomies.tags }}</span></a>
+  </div>
+
+  <div class="v-filter-bar">
+    <div class="v-search-wrap">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="post-search" type="search" placeholder="제목, 본문 요약, 태그로 검색하세요..." autocomplete="off">
+    </div>
+    <div class="v-tag-strip">
+      <button type="button" class="v-tag active" data-tag="all">전체 ({{ len $posts }})</button>
+      {{ range .Site.Taxonomies.tags.ByCount }}
+      <button type="button" class="v-tag" data-tag="{{ .Name | lower }}">{{ .Name }} ({{ .Count }})</button>
+      {{ end }}
+    </div>
+  </div>
+
+  <section class="v-feed" id="post-feed">
+    {{ range $posts.ByWeight }}
+    <article class="v-card" data-title="{{ .Title | lower }}" data-summary="{{ .Params.description | default .Summary | plainify | lower }}" data-tags="{{ range .Params.tags }}{{ . | lower }},{{ end }}">
+      {{ with .Params.series }}
+      <div class="v-card-series">시리즈 · {{ index . 0 }}</div>
+      {{ end }}
+      <h2 class="v-card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <p class="v-card-desc">{{ with .Params.description }}{{ . }}{{ else }}{{ .Summary | plainify }}{{ end }}</p>
+      <div class="v-card-tags">
+        {{ range .Params.tags }}
+        <a class="v-tag-pill" href="/tags/{{ . | urlize }}/">{{ . }}</a>
+        {{ end }}
+      </div>
+      <div class="v-card-meta">
+        <span>{{ .Date.Format "2006년 1월 2일" }}</span>
+        <span class="dot">·</span>
+        <span>약 {{ .ReadingTime }}분 읽기</span>
+        {{ with .Params.chapter }}
+        <span class="dot">·</span>
+        <span class="v-meta-accent">{{ . }}</span>
+        {{ end }}
+      </div>
+    </article>
+    {{ end }}
+  </section>
+  <p id="search-empty" class="v-empty" hidden>조건에 맞는 글이 없습니다.</p>
+</div>
+{{ end }}

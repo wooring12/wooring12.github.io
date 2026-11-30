@@ -1,0 +1,26 @@
+{{ define "main" }}
+<div class="v-container">
+  <header class="v-list-header">
+    <div class="v-list-kicker">{{ .Site.Params.brand }}</div>
+    <h1>{{ if eq .Data.Plural "series" }}시리즈{{ else }}태그 목록{{ end }}</h1>
+    <p>총 {{ len .Data.Terms }}개</p>
+  </header>
+  {{ if eq .Data.Plural "series" }}
+  <div class="v-series-grid">
+    {{ range .Data.Terms.Alphabetical }}
+    <a class="v-series-card" href="{{ .Page.RelPermalink }}">
+      <div class="v-series-card-badge">SERIES</div>
+      <h2>{{ .Page.Title }}</h2>
+      <p>{{ .Count }}편 완결 튜토리얼</p>
+    </a>
+    {{ end }}
+  </div>
+  {{ else }}
+  <div class="v-tag-cloud">
+    {{ range .Data.Terms.ByCount }}
+    <a class="v-tag-pill lg" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <span>({{ .Count }})</span></a>
+    {{ end }}
+  </div>
+  {{ end }}
+</div>
+{{ end }}

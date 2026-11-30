@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ if .IsHome }}{{ .Site.Title }} — Rocky 9.8 개발 블로그{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.bio }}{{ end }}">
+  <script>
+    (function() {
+      var saved = localStorage.getItem('velog-theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/velog.css">
+</head>
+<body>
+  <header class="v-header">
+    <div class="v-header-inner">
+      <a class="v-brand" href="/">
+        <span class="v-brand-icon">v</span>
+        <span class="v-brand-text">{{ .Site.Params.brand }}</span>
+      </a>
+      <nav class="v-nav">
+        <a href="/" class="v-nav-link{{ if .IsHome }} active{{ end }}">글</a>
+        <a href="/series/" class="v-nav-link{{ if eq .Section "series" }} active{{ end }}">시리즈</a>
+        <a href="/tags/" class="v-nav-link{{ if eq .Section "tags" }} active{{ end }}">태그</a>
+        <a href="{{ .Site.Params.giteaRepo }}" class="v-nav-pill" target="_blank" rel="noopener">Gitea ↗</a>
+        <button id="theme-toggle" class="v-icon-btn" type="button" aria-label="다크 모드 전환" title="테마 전환">
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="v-main">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer class="v-footer">
+    <div class="v-footer-inner">
+      <span>© {{ now.Year }} <strong>{{ .Site.Params.brand }}</strong> · Built with Hugo on Rocky Linux 9.8</span>
+      <span class="v-footer-links">
+        <a href="{{ .Site.Params.giteaUrl }}" target="_blank" rel="noopener">Gitea (:3000)</a>
+        ·
+        <a href="{{ .Site.Params.forgejoUrl }}" target="_blank" rel="noopener">Forgejo (:3001)</a>
+        ·
+        <a href="{{ .Site.Params.giteaRepo }}" target="_blank" rel="noopener">Source Repo</a>
+      </span>
+    </div>
+  </footer>
+
+  <div id="fn-popover" class="fn-popover" role="tooltip" hidden></div>
+  <script src="/js/velog.js" defer></script>
+</body>
+</html>

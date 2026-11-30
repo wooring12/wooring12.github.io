@@ -1,0 +1,37 @@
+baseURL = "http://localhost:1313/"
+languageCode = "ko-kr"
+title = "oyr.io"
+hasCJKLanguage = true
+summaryLength = 140
+
+[params]
+  author = "oyr"
+  brand = "oyr.io"
+  bio = "Rocky Linux 9.8 · Lima VM · Gitea · Forgejo · MCP · Hugo 로컬 개발환경 구축 로그"
+  giteaRepo = "http://localhost:3000/oyr/oyr.io"
+  giteaUrl = "http://localhost:3000"
+  forgejoUrl = "http://localhost:3001"
+
+[taxonomies]
+  tag = "tags"
+  series = "series"
+
+[markup]
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+  [markup.goldmark]
+    [markup.goldmark.extensions]
+      footnote = true
+      table = true
+      strikethrough = true
+      taskList = true
+      typographer = false
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    style = "github-dark"
+    lineNos = false
+    guessSyntax = true
+    codeFences = true
