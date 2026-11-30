@@ -1,5 +1,5 @@
 baseURL = "http://localhost:1313/"
-languageCode = "ko-kr"
+locale = "ko-kr"
 title = "oyr.io"
 hasCJKLanguage = true
 summaryLength = 140
