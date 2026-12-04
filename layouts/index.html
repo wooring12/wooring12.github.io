@@ -7,9 +7,9 @@
       <h1>{{ .Site.Params.author }}</h1>
       <p>{{ .Site.Params.bio }}</p>
       <div class="v-profile-links">
-        <a href="{{ .Site.Params.giteaRepo }}" target="_blank" rel="noopener">Gitea 저장소 (oyr/oyr.io)</a>
-        <a href="{{ .Site.Params.giteaUrl }}" target="_blank" rel="noopener">Gitea :3000</a>
-        <a href="{{ .Site.Params.forgejoUrl }}" target="_blank" rel="noopener">Forgejo :3001</a>
+        <a href="{{ .Site.Params.githubUrl }}" target="_blank" rel="noopener">GitHub (wooring12)</a>
+        <a href="{{ .Site.Params.githubRepo }}" target="_blank" rel="noopener">블로그 저장소</a>
+        <a href="/about/">소개</a>
       </div>
     </div>
   </section>
@@ -34,7 +34,7 @@
   </div>
 
   <section class="v-feed" id="post-feed">
-    {{ range $posts.ByWeight }}
+    {{ range $posts.ByDate.Reverse }}
     <article class="v-card" data-title="{{ .Title | lower }}" data-summary="{{ .Params.description | default .Summary | plainify | lower }}" data-tags="{{ range .Params.tags }}{{ . | lower }},{{ end }}">
       {{ with .Params.series }}
       <div class="v-card-series">시리즈 · {{ index . 0 }}</div>

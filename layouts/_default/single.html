@@ -24,16 +24,18 @@
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006년 1월 2일" }}</time>
         <span class="dot">·</span>
         <span>약 {{ .ReadingTime }}분 읽기</span>
-        <a class="v-edit-link" href="{{ .Site.Params.giteaRepo }}/src/branch/main/content/{{ .File.Path }}" target="_blank" rel="noopener">Gitea 원본 ↗</a>
+        <a class="v-edit-link" href="{{ .Site.Params.githubRepo }}/blob/main/content/{{ .File.Path }}" target="_blank" rel="noopener">GitHub 원본 ↗</a>
       </div>
       <div class="v-card-tags">
         {{ range .Params.tags }}
         <a class="v-tag-pill" href="/tags/{{ . | urlize }}/">{{ . }}</a>
         {{ end }}
       </div>
+      {{ if in .RawContent "[^" }}
       <div class="v-footnote-hint">
         본문의 민트색 위첨자 번호(예: <span class="v-fn-demo">1</span>)에 마우스를 올리거나 클릭하면 해당 기술 용어의 개념 각주를 바로 확인할 수 있습니다.
       </div>
+      {{ end }}
     </header>
 
     {{ with .Params.series }}
@@ -86,7 +88,8 @@
       </div>
     </section>
 
-    {{ $allPosts := (where .Site.RegularPages "Section" "posts").ByWeight }}
+    {{ if eq .Section "posts" }}
+    {{ $allPosts := (where .Site.RegularPages "Section" "posts").ByDate }}
     {{ $idx := -1 }}
     {{ range $i, $p := $allPosts }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $idx = $i }}{{ end }}{{ end }}
     <nav class="v-post-nav" aria-label="이전/다음 글">
@@ -113,6 +116,7 @@
       </a>
       {{ end }}
     </nav>
+    {{ end }}
   </article>
 
   <aside class="v-toc-rail" aria-label="목차">

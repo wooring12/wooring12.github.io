@@ -1,16 +1,15 @@
-baseURL = "http://localhost:1313/"
+baseURL = "https://wooring12.github.io/"
 locale = "ko-kr"
-title = "oyr.io"
+title = "wooring12"
 hasCJKLanguage = true
 summaryLength = 140
 
 [params]
-  author = "oyr"
-  brand = "oyr.io"
-  bio = "Rocky Linux 9.8 · Lima VM · Gitea · Forgejo · MCP · Hugo 로컬 개발환경 구축 로그"
-  giteaRepo = "http://localhost:3000/oyr/oyr.io"
-  giteaUrl = "http://localhost:3000"
-  forgejoUrl = "http://localhost:3001"
+  author = "wooring12"
+  brand = "wooring12.github.io"
+  bio = "딥러닝·LLM/RAG·의료 영상 분할·강화학습부터 Lima/Rocky 9.8·멀티에이전트 오케스트레이션·Go TUI 구축 기록"
+  githubUrl = "https://github.com/wooring12"
+  githubRepo = "https://github.com/wooring12/wooring12.github.io"
 
 [taxonomies]
   tag = "tags"
@@ -28,6 +27,11 @@ summaryLength = 140
       strikethrough = true
       taskList = true
       typographer = false
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [['\[', '\]'], ['$$', '$$']]
+          inline = [['\(', '\)'], ['$', '$']]
     [markup.goldmark.renderer]
       unsafe = true
   [markup.highlight]
