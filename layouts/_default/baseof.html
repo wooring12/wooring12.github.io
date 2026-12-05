@@ -38,7 +38,6 @@
         <a href="/" class="v-nav-link{{ if .IsHome }} active{{ end }}">글</a>
         <a href="/series/" class="v-nav-link{{ if eq .Section "series" }} active{{ end }}">시리즈</a>
         <a href="/tags/" class="v-nav-link{{ if eq .Section "tags" }} active{{ end }}">태그</a>
-        <a href="/about/" class="v-nav-link{{ if eq .RelPermalink "/about/" }} active{{ end }}">소개</a>
         <a href="{{ .Site.Params.githubRepo }}" class="v-nav-pill" target="_blank" rel="noopener">GitHub ↗</a>
         <button id="theme-toggle" class="v-icon-btn" type="button" aria-label="다크 모드 전환" title="테마 전환">
           <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -57,8 +56,6 @@
       <span>© {{ now.Year }} <strong>{{ .Site.Params.brand }}</strong> · Built with Hugo</span>
       <span class="v-footer-links">
         <a href="{{ .Site.Params.githubUrl }}" target="_blank" rel="noopener">GitHub</a>
-        ·
-        <a href="/about/">소개</a>
         ·
         <a href="{{ .Site.Params.githubRepo }}" target="_blank" rel="noopener">Source Repo</a>
       </span>
